@@ -2,6 +2,13 @@
   "name": "process-watcher",
   "version": "1.0.0",
   "description": "Cross-platform desktop app for diagnosing system lag culprits with multi-dimensional impact scoring and interactive process trees (macOS / Windows / Linux).",
+  "author": "holyball <holybal1226@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/holyball/ProcessWatcher",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/holyball/ProcessWatcher.git"
+  },
   "main": "dist-electron/main/index.js",
   "scripts": {
     "dev": "concurrently -k \"vite\" \"tsc -p tsconfig.electron.json --watch\" \"wait-on http://localhost:5173 dist-electron/main/index.js && VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",

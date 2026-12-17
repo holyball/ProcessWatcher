@@ -52,12 +52,19 @@ jobs:
         run: npm run build
 
       - name: Package installer (${{ matrix.label }})
-        run: npx electron-builder ${{ matrix.builder_args }} --publish never
+        shell: bash
+        run: |
+          if [ -z "$RAW_CSC_LINK" ]; then
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+          else
+            export CSC_LINK="$RAW_CSC_LINK"
+            export CSC_KEY_PASSWORD="$RAW_CSC_KEY_PASSWORD"
+          fi
+          npx electron-builder ${{ matrix.builder_args }} --publish never
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK != '' }}
-          CSC_LINK: ${{ secrets.CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          RAW_CSC_LINK: ${{ secrets.CSC_LINK }}
+          RAW_CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
