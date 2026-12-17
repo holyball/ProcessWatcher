@@ -87,6 +87,24 @@ npm run dist:win     # Windows (.exe NSIS / portable)
 npm run dist:linux   # Linux (.AppImage / .deb)
 ```
 
+## GitHub Actions 自动打包与发布
+
+项目已内置两套 GitHub Actions 工作流：
+- **CI 检查**（`.github/workflows/ci.yml`）：推送到 `main` 或 PR 时自动执行类型检查、单元测试与构建。
+- **三端自动打包发布**（`.github/workflows/release.yml`）：支持手动点击 **Run workflow** 试跑，或推送 `v*` 标签自动并行构建 **macOS (arm64 / x64)、Windows (x64)、Linux (x64)** 并发布到 GitHub Releases：
+
+```bash
+# 方式一：基于当前版本直接打首个发布标签
+git tag v1.0.0
+git push origin v1.0.0
+
+# 方式二：自动递增版本号并推送标签
+npm version patch
+git push origin main --tags
+```
+
+> 如需在 macOS / Windows 启用正式代码签名，只需在 GitHub 仓库 `Settings → Secrets and variables → Actions` 中添加 `CSC_LINK` 与 `CSC_KEY_PASSWORD` 即可自动生效。
+
 ## 项目结构
 
 ```text
